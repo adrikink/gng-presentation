@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GNG — SS26 Campaign · Los Angeles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#070707;
+      --text:#ede9e2;
+      --muted:#555;
+      --dim:rgba(255,255,255,0.06);
+      --gap:3px;
+      --pad:clamp(20px,4vw,64px);
+    }
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;font-weight:300;overflow-x:hidden}
+
+    /* HERO */
+    .hero{height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+    /* FIX 3: mix-blend-mode:screen makes the white JPEG background disappear on black page */
+    .hero__logo{
+      width:clamp(160px,20vw,300px);
+      filter:invert(1) brightness(0.88);
+      mix-blend-mode:screen;
+      display:block;
+    }
+    .hero__tag{margin-top:24px;font-size:9px;letter-spacing:0.48em;text-transform:uppercase;color:var(--muted)}
+    .hero__corners{position:absolute;inset:28px;pointer-events:none}
+    .hero__corners::before,.hero__corners::after{content:'';position:absolute;width:16px;height:16px;border-color:rgba(255,255,255,0.1);border-style:solid}
+    .hero__corners::before{top:0;left:0;border-width:1px 0 0 1px}
+    .hero__corners::after{bottom:0;right:0;border-width:0 1px 1px 0}
+    .hero__scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:8px;letter-spacing:0.44em;text-transform:uppercase;color:var(--muted)}
+    .hero__scroll::after{content:'';width:1px;height:28px;background:linear-gradient(var(--muted),transparent);animation:breathe 2.4s ease-in-out infinite}
+    @keyframes breathe{0%,100%{opacity:.3}50%{opacity:1}}
+    .hero__ml{position:absolute;bottom:32px;left:var(--pad);font-size:8px;letter-spacing:0.34em;text-transform:uppercase;color:rgba(255,255,255,0.18)}
+    .hero__mr{position:absolute;bottom:32px;right:var(--pad);font-size:8px;letter-spacing:0.34em;text-transform:uppercase;color:rgba(255,255,255,0.18)}
+
+    /* MARQUEE */
+    .mq{overflow:hidden;border-top:1px solid var(--dim);border-bottom:1px solid var(--dim);padding:12px 0}
+    .mq__track{display:flex;width:max-content}
+    .mq__track--fwd{animation:mq-fwd 34s linear infinite}
+    .mq__track--rev{animation:mq-rev 34s linear infinite}
+    @keyframes mq-fwd{to{transform:translateX(-50%)}}
+    @keyframes mq-rev{from{transform:translateX(-50%)}to{transform:none}}
+    .mq__item{font-size:8px;letter-spacing:0.38em;text-transform:uppercase;color:var(--muted);padding:0 24px;white-space:nowrap}
+
+    /* SECTION HEADER */
+    .sh{padding:64px var(--pad) 32px;display:grid;grid-template-columns:1fr auto;align-items:end;border-bottom:1px solid var(--dim);margin-bottom:var(--gap)}
+    .sh__eyebrow{font-size:8px;letter-spacing:0.44em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+    .sh__title{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,7.5vw,108px);line-height:0.86}
+    .sh__desc{max-width:200px;font-size:11px;line-height:1.8;color:var(--muted);text-align:right}
+
+    /* PORTRAIT GRIDS — max-width prevents over-stretching */
+    .pg-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);max-width:1040px;margin:0 auto}
+    .pg-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--gap);max-width:1300px;margin:0 auto}
+    .pg-4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:var(--gap);max-width:1560px;margin:0 auto}
+    .mt{margin-top:var(--gap)}
+
+    /* Portrait cell 2:3 */
+    .pc{aspect-ratio:2/3;overflow:hidden;background:#0d0d0d;position:relative}
+    .pc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.3s cubic-bezier(.19,1,.22,1)}
+    .pc:hover img{transform:scale(1.03)}
+
+    /* Landscape cell 4:3 */
+    .lc{aspect-ratio:4/3;overflow:hidden;background:#0d0d0d}
+    .lc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.3s cubic-bezier(.19,1,.22,1)}
+    .lc:hover img{transform:scale(1.03)}
+
+    /* SPLIT LAYOUT — text + portrait, equal halves */
+    .split{display:grid;grid-template-columns:1fr 1fr;min-height:72vh}
+    .split--flip{direction:rtl} /* image left, text right */
+    .split--flip > *{direction:ltr}
+    .split__text{
+      display:flex;flex-direction:column;justify-content:center;
+      padding:60px var(--pad);
+      border-right:1px solid var(--dim);
+    }
+    .split--flip .split__text{border-right:none;border-left:1px solid var(--dim)}
+    .split__eyebrow{font-size:8px;letter-spacing:0.44em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+    .split__title{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,4.5vw,76px);line-height:0.88;margin-bottom:24px}
+    .split__body{font-size:11.5px;line-height:1.9;color:var(--muted);max-width:300px}
+    .split__loc{margin-top:32px;font-size:8px;letter-spacing:0.38em;text-transform:uppercase;color:rgba(255,255,255,0.2)}
+    .split__img{overflow:hidden;background:#0d0d0d;min-height:72vh}
+    .split__img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.4s cubic-bezier(.19,1,.22,1)}
+    .split__img:hover img{transform:scale(1.02)}
+
+    /* VIDEO */
+    .vid-section{padding:80px var(--pad) 100px;display:flex;flex-direction:column;align-items:center;gap:52px}
+    .vid-header{width:100%;display:grid;grid-template-columns:1fr auto;align-items:end;border-bottom:1px solid var(--dim);padding-bottom:28px}
+    .vid-wrap{height:min(76vh,800px);width:auto;aspect-ratio:9/16;overflow:hidden;border:1px solid rgba(255,255,255,0.07);background:#0d0d0d;position:relative}
+    .vid-wrap video{width:100%;height:100%;object-fit:cover;display:block}
+    .sound-btn{
+      position:absolute;bottom:18px;right:18px;
+      width:40px;height:40px;border-radius:50%;
+      border:1px solid rgba(255,255,255,0.35);
+      background:rgba(0,0,0,0.55);
+      backdrop-filter:blur(8px);
+      cursor:pointer;
+      display:flex;align-items:center;justify-content:center;
+      transition:border-color .2s,background .2s;
+      z-index:10;
+    }
+    .sound-btn:hover{border-color:rgba(255,255,255,0.7);background:rgba(0,0,0,0.75)}
+    .sound-btn svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+    /* FOOTER */
+    footer{border-top:1px solid var(--dim);padding:72px var(--pad);display:flex;flex-direction:column;align-items:center;gap:20px}
+    .footer__logo{width:80px;filter:invert(1);mix-blend-mode:screen;opacity:0.5}
+    .footer__line{font-size:8px;letter-spacing:0.42em;text-transform:uppercase;color:var(--muted);opacity:0.4}
+
+
+    
+    .pc img,.lc img,.split__img img{cursor:zoom-in}
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(12px);transition:opacity .9s ease,transform .9s ease}
+    .reveal.on{opacity:1;transform:none}
+
+    /* MOBILE */
+    @media(max-width:700px){
+      .pg-2,.split,.split--flip{grid-template-columns:1fr}
+      .pg-3{grid-template-columns:1fr 1fr}
+      .split__text{border-right:none!important;border-left:none!important;border-bottom:1px solid var(--dim)}
+      .vid-wrap{height:auto;width:88vw}
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__corners"></div>
+  <img class="hero__logo" src="gng%20logo.png" alt="GNG">
+  <p class="hero__tag">Campaign · Los Angeles · SS26</p>
+  <div class="hero__scroll">Scroll</div>
+  <span class="hero__ml">6th Street Viaduct</span>
+  <span class="hero__mr">Joaquín Ganga</span>
+</section>
+
+<!-- MARQUEE 1 -->
+<div class="mq">
+  <div class="mq__track mq__track--fwd">
+    <span class="mq__item">Los Angeles</span><span class="mq__item">·</span>
+    <span class="mq__item">6th Street Viaduct</span><span class="mq__item">·</span>
+    <span class="mq__item">LA River</span><span class="mq__item">·</span>
+    <span class="mq__item">GNG Streetwear</span><span class="mq__item">·</span>
+    <span class="mq__item">Campaign SS26</span><span class="mq__item">·</span>
+    <span class="mq__item">E.U.S. State</span><span class="mq__item">·</span>
+    <span class="mq__item">Tracksuit</span><span class="mq__item">·</span>
+    <span class="mq__item">Luxury Streetwear</span><span class="mq__item">·</span>
+    <span class="mq__item">Los Angeles</span><span class="mq__item">·</span>
+    <span class="mq__item">6th Street Viaduct</span><span class="mq__item">·</span>
+    <span class="mq__item">LA River</span><span class="mq__item">·</span>
+    <span class="mq__item">GNG Streetwear</span><span class="mq__item">·</span>
+    <span class="mq__item">Campaign SS26</span><span class="mq__item">·</span>
+    <span class="mq__item">E.U.S. State</span><span class="mq__item">·</span>
+    <span class="mq__item">Tracksuit</span><span class="mq__item">·</span>
+    <span class="mq__item">Luxury Streetwear</span><span class="mq__item">·</span>
+  </div>
+</div>
+
+
+<!-- COLLECTION 01 — E.U.S. STATE -->
+<section>
+  <header class="sh reveal">
+    <div>
+      <p class="sh__eyebrow">Collection 01</p>
+      <h2 class="sh__title">E.U.S.<br>STATE</h2>
+    </div>
+    <p class="sh__desc">Heavyweight knit sweater, off-white. Distressed flag jacquard panel. Raw selvedge denim in near-black wash. Quiet luxury — Los Angeles.</p>
+  </header>
+
+  <!-- Row 1: male + female + male-back portrait, natural 2:3 -->
+  <div class="pg-3">
+    <div class="pc">
+      <img onclick="lbShow(this.src)" style="cursor:zoom-in;object-position:50% 8%" src="magnific_los-modelos-deben-tener-e_2993702604.png" alt="Male — GNG">
+    </div>
+    <div class="pc">
+      <img onclick="lbShow(this.src)" style="cursor:zoom-in;object-position:50% 5%" src="magnific_los-modelos-deben-tener-e_2993694804.png" alt="Female — GNG">
+    </div>
+    <div class="pc">
+      <img onclick="lbShow(this.src)" style="cursor:zoom-in;object-position:50% 5%" src="Sin%20t%C3%ADtulo-8.png" alt="Male back — GNG">
+    </div>
+  </div>
+
+  <!-- Row 2: couple + detail, 4:3 landscape -->
+  <div class="pg-2 mt">
+    <div class="lc">
+      <img onclick="lbShow(this.src)" style="cursor:zoom-in;object-position:50% 30%" src="magnific_los-modelos-deben-tener-e_2993702098.png" alt="Both — GNG">
+    </div>
+    <div class="lc">
+      <img onclick="lbShow(this.src)" style="cursor:zoom-in;object-position:50% 38%" src="magnific_los-modelos-deben-tener-e_2988667626.png" alt="Detail — GNG">
+    </div>
+  </div>
+
+  <!-- FIX 2: "behind" portrait — split with text, no lone image on black -->
+  <div class="split mt reveal">
+    <div class="split__text">
+      <p class="split__eyebrow">E.U.S. State · Formal</p>
+      <h3 class="split__title">Worn.<br>Not<br>Presented.</h3>
+      <p class="split__body">Most clothes are introduced before they're lived in — clean, untouched, soulless. E.U.S. State is already broken in. Heavyweight knit over raw selvedge. The city as the fitting room.</p>
+      <span class="split__loc">Santa Monica Pier · Los Angeles</span>
+    </div>
+    <div class="split__img">
+      <img onclick="lbShow(this.src)" style="cursor:zoom-in;object-position:50% 20%" src="magnific_los-modelos-deben-tener-e_2993739887.png" alt="Both — GNG Venice Beach">
+    </div>
+  </div>
+</section>
+
+
+<!-- MARQUEE 2 -->
+<div class="mq">
+  <div class="mq__track mq__track--rev">
+    <span class="mq__item">Jet Black</span><span class="mq__item">·</span>
+    <span class="mq__item">Oversized Fleece</span><span class="mq__item">·</span>
+    <span class="mq__item">Wide-Leg</span><span class="mq__item">·</span>
+    <span class="mq__item">GNG Lightning Bolt</span><span class="mq__item">·</span>
+    <span class="mq__item">City Energy</span><span class="mq__item">·</span>
+    <span class="mq__item">Elevated Comfort</span><span class="mq__item">·</span>
+    <span class="mq__item">Venice Beach</span><span class="mq__item">·</span>
+    <span class="mq__item">Asphalt</span><span class="mq__item">·</span>
+    <span class="mq__item">Jet Black</span><span class="mq__item">·</span>
+    <span class="mq__item">Oversized Fleece</span><span class="mq__item">·</span>
+    <span class="mq__item">Wide-Leg</span><span class="mq__item">·</span>
+    <span class="mq__item">GNG Lightning Bolt</span><span class="mq__item">·</span>
+    <span class="mq__item">City Energy</span><span class="mq__item">·</span>
+    <span class="mq__item">Elevated Comfort</span><span class="mq__item">·</span>
+    <span class="mq__item">Venice Beach</span><span class="mq__item">·</span>
+    <span class="mq__item">Asphalt</span><span class="mq__item">·</span>
+  </div>
+</div>
+
+
+<!-- COLLECTION 02 — GNG TRACKSUIT -->
+<section>
+  <header class="sh reveal">
+    <div>
+      <p class="sh__eyebrow">Collection 02</p>
+      <h2 class="sh__title">GNG<br>TRACK<br>SUIT</h2>
+    </div>
+    <p class="sh__desc">Oversized full-zip heavyweight fleece hoodie. Wide-leg sweatpants. Jet black. GNG lightning bolt emblem. Venice Beach · Santa Monica, Los Angeles.</p>
+  </header>
+
+  <!-- Couple at viaduct: split, image right -->
+  <div class="split">
+    <div class="split__text reveal">
+      <p class="split__eyebrow">Tracksuit · Venice Beach</p>
+      <h3 class="split__title">The<br>Court.</h3>
+      <p class="split__body">Shot on location at the Venice Beach outdoor basketball court. Both models in matching black GNG tracksuits. Palm trees overhead, asphalt underfoot — the energy of the court, not a set.</p>
+      <span class="split__loc">Venice Beach · Santa Monica · Los Angeles</span>
+    </div>
+    <div class="split__img">
+      <img onclick="lbShow(this.src)" style="cursor:zoom-in;object-position:50% 12%" src="Sin%20t%C3%ADtulo-4.png" alt="GNG Tracksuit — Venice Beach">
+    </div>
+  </div>
+
+  <!-- 4-col portraits: female + zip detail + pocket detail + locker room -->
+  <div class="pg-4 mt">
+    <div class="pc">
+      <img onclick="lbShow(this.src)" style="cursor:zoom-in;object-position:50% 5%" src="Sin%20t%C3%ADtulo-3.png" alt="Female — GNG Tracksuit">
+    </div>
+    <div class="pc">
+      <img onclick="lbShow(this.src)" style="cursor:zoom-in;object-position:50% 28%" src="edit_20260516_205134_4.jpg" alt="Detail — zip">
+    </div>
+    <div class="pc">
+      <img onclick="lbShow(this.src)" style="cursor:zoom-in;object-position:50% 42%" src="edit_20260516_203537_3.jpg" alt="Detail — pocket">
+    </div>
+    <div class="pc">
+      <img onclick="lbShow(this.src)" style="cursor:zoom-in;object-position:50% 20%" src="Sin%20t%C3%ADtulo-6.png" alt="Both — GNG Locker Room">
+    </div>
+  </div>
+
+  <!-- FIX 1: Quad — split layout instead of landscape strip, image left text right -->
+  <div class="split split--flip mt reveal">
+    <div class="split__text">
+      <p class="split__eyebrow">On Location</p>
+      <h3 class="split__title">Venice.<br>Raw.</h3>
+      <p class="split__body">Chain-link fence. Asphalt. Salt air. The Venice Beach court at golden hour — sun dropping behind the palms, backlight cutting through. This is where the campaign lives — not a set, not a studio. Los Angeles, for real.</p>
+      <span class="split__loc">Venice Beach · Santa Monica · Golden Hour</span>
+    </div>
+    <div class="split__img">
+      <img onclick="lbShow(this.src)" style="cursor:zoom-in;object-position:50% 22%" src="Sin%20t%C3%ADtulo-2.png" alt="Male — GNG Venice Beach">
+    </div>
+  </div>
+</section>
+
+
+<!-- CAMPAIGN FILM -->
+<section class="vid-section">
+  <div class="vid-header reveal">
+    <div>
+      <p class="sh__eyebrow">Campaign Film</p>
+      <h2 class="sh__title" style="font-size:clamp(48px,7vw,96px)">GNG<br>SS26</h2>
+    </div>
+    <p class="sh__desc">LA River concrete channel. 6th Street Viaduct. 35mm film grain. Golden hour. No voiceover.</p>
+  </div>
+  <div class="vid-wrap">
+    <video id="campVid" autoplay muted loop playsinline>
+      <source src="Comp1_1_small.mp4" type="video/mp4">
+    </video>
+    <button class="sound-btn" id="soundBtn" onclick="toggleSound()" title="Toggle sound">
+      <svg id="iconMuted" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+      <svg id="iconSound" viewBox="0 0 24 24" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+    </button>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <img class="footer__logo" src="gng%20logo.png" alt="GNG">
+  <p class="footer__line">GNG · Ganga · Los Angeles · 2026</p>
+  <p class="footer__line" style="margin-top:6px;opacity:0.16">All rights reserved</p>
+</footer>
+
+<script>
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('on'); });
+  }, {threshold:0.08});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  function toggleSound() {
+    const vid = document.getElementById('campVid');
+    const muted = !vid.muted;
+    vid.muted = muted;
+    document.getElementById('iconMuted').style.display = muted ? '' : 'none';
+    document.getElementById('iconSound').style.display = muted ? 'none' : '';
+  }
+
+
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') lbHide(); });
+
+  // Lightbox — pure JS, no CSS dependency
+  function lbShow(src) {
+    var ov = document.createElement('div');
+    ov.style.cssText = [
+      'position:fixed','inset:0','z-index:99999',
+      'background:rgba(7,7,7,0.93)',
+      'display:flex','align-items:center','justify-content:center',
+      'cursor:zoom-out'
+    ].join(';');
+    var img = document.createElement('img');
+    img.src = src;
+    img.style.cssText = [
+      'max-width:86vw','max-height:86vh',
+      'object-fit:contain',
+      'cursor:default',
+      'border:1px solid rgba(255,255,255,0.07)'
+    ].join(';');
+    img.addEventListener('click', function(e){ e.stopPropagation(); });
+    var btn = document.createElement('button');
+    btn.textContent = 'Close ✕';
+    btn.style.cssText = [
+      'position:absolute','top:20px','right:24px',
+      'background:none','border:none',
+      'color:rgba(255,255,255,0.5)','font-size:11px',
+      'letter-spacing:0.3em','text-transform:uppercase',
+      'cursor:pointer','font-family:inherit'
+    ].join(';');
+    function close() {
+      ov.remove();
+      document.body.style.overflow = '';
+    }
+    btn.addEventListener('click', close);
+    ov.addEventListener('click', close);
+    ov.appendChild(img);
+    ov.appendChild(btn);
+    document.body.appendChild(ov);
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', function esc(e){
+      if(e.key==='Escape'){ close(); document.removeEventListener('keydown', esc); }
+    });
+  }
+  // Add cursor hint
+  document.querySelectorAll('.pc img, .lc img, .split__img img').forEach(function(img){
+    img.style.cursor = 'zoom-in';
+  });
+</script>
+
+</body>
+</html>
